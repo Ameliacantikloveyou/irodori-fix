@@ -4,15 +4,198 @@
 <div id=hub><button id=backBtn onclick="backHub()" style="background:transparent;border:1px solid #333;color:#666;border-radius:999px;padding:6px 12px;font-family:monospace;margin-bottom:12px">← HUB</button><h2 id=babTitle></h2><p id=babDesc></p><div id=partList></div></div>
 <div id=app><div id=top><button onclick="showParts()">← PART</button><div id=prog></div><button onclick="location.href='index.html'">HUB</button></div><div id=wrap><div id=card onclick="flip()"><div class="face front"><div id=jpF></div></div><div class="face back"><div id=yomiB></div><div id=trB></div></div></div></div><div class=btns><button class="action b1" onclick="acak()">🎲 Acak</button><button class="action b2" onclick="hafal()">✅ Hafal</button><button class="action b4" onclick="speakNow()">🔊 発音</button><button id=furiBtn class="action bFuri" onclick="toggleFuri()">ふりがな OFF</button></div></div>
 <script>
-const DATA={
-"BAB 14":[
+cconst BAB14=[
 ["アルコール","アルコール","alkohol"],["確認","かくにん","memeriksa"],["観察","かんさつ","mengamati"],["行事","ぎょうじ","acara"],["記録","きろく","catatan"],["禁煙","きんえん","dilarang merokok"],["禁止","きんし","larangan"],["計画","けいかく","rencana"],["掲示","けいじ","pengumuman"],["ケース","ケース","kasus"],["県","けん","prefektur"],["玄関","げんかん","area pintu masuk"],["参加者","さんかしゃ","peserta"],["参加","さんか","partisipasi"],["事故","じこ","kecelakaan"],["施設","しせつ","fasilitas"],["就寝","しゅうしん","pergi tidur"],["出勤","しゅっきん","pergi bekerja"],["巡視","じゅんし","patroli"],["使用","しよう","menggunakan"],["状況","じょうきょう","kondisi"],["ショートステイ","ショートステイ","short stay"],["自立","じりつ","kemandirian"],["スケジュール","スケジュール","jadwal"],["送迎車","そうげいしゃ","mobil antar-jemput"],["退勤","たいきん","pulang bekerja"],["タイヤ","タイヤ","roda"],["建物","たてもの","bangunan"],["担当者","たんとうしゃ","staf penanggung jawab"],["調理員","ちょうりいん","juru masak"],["転倒","てんとう","terjatuh"],["ナースコール","ナースコール","alat pemanggil perawat"],["日勤","にっきん","shift siang"],["濡れる","ぬれる","basah"],["吐く","はく","muntah"],["外す","はずす","melepas"],["非常ベル","ひじょうベル","alarm darurat"],["119番","ひゃくじゅうきゅうばん","panggilan 119"],["服薬","ふくやく","minum obat"],["報告","ほうこく","laporan"],["ホール","ホール","aula"],["まつり","まつり","festival"],["ミーティング","ミーティング","pertemuan"],["見守り","みまもり","mengawasi"],["面会","めんかい","besuk"],["申し送り","もうしおくり","serah-terima"],["夜勤","やきん","shift malam"],["流行","りゅうこう","mewabah"],["利用者","りようしゃ","pengguna"]
-],
-"PERPINDAHAN":[
-["移動","いどう","perpindahan / berpindah"],["移乗","いじょう","transfer (kasur ke kursi roda)"],["車椅子","くるまいす","kursi roda"],["杖","つえ","tongkat"],["歩行器","ほこうき","alat bantu jalan / walker"],["手すり","てすり","pegangan tangan"],["ブレーキ","ブレーキ","rem"],["フットレスト","フットレスト","pijakan kaki"],["立ち上がる","たちあがる","berdiri dari duduk"],["座る","すわる","duduk"],["立つ","たつ","berdiri"],["歩く","あるく","berjalan"],["歩行","ほこう","berjalan kaki"],["寝る","ねる","tidur / berbaring"],["起きる","おきる","bangun"],["横になる","よこになる","berbaring miring"],["寝返り","ねがえり","berguling di kasur"],["起き上がる","おきあがる","bangkit dari berbaring"],["端座位","たんざい","duduk di tepi kasur"],["仰向け","あおむけ","telentang"],["うつ伏せ","うつぶせ","tengkurap"],["支える","ささえる","menopang / menyangga"],["介助","かいじょ","bantuan / asistensi"],["見守り","みまもり","mengawasi"],["付き添う","つきそう","mendampingi"],["誘導","ゆうどう","mengarahkan / memandu"],["声かけ","こえかけ","memberi aba-aba suara"],["ずれる","ずれる","bergeser"],["滑る","すべる","tergelincir"],["転倒","てんとう","terjatuh"],["転落","てんらく","jatuh dari ketinggian"],["つまずく","つまずく","tersandung"],["ふらつく","ふらつく","goyah / sempoyongan"],["ゆっくり","ゆっくり","pelan-pelan"],["前へ","まえへ","ke depan"],["後ろへ","うしろへ","ke belakang"],["右へ","みぎへ","ke kanan"],["左へ","ひだりへ","ke kiri"],["向きを変える","むきをかえる","mengubah arah hadap"],["足を下ろす","あしをおろす","menurunkan kaki"],["腰を上げる","こしをあげる","mengangkat pinggul"],["体重をかける","たいじゅうをかける","menumpukan berat badan"],["片麻痺","かたまひ","lumpuh sebelah"],["健側","けんそく","sisi yang sehat"],["患側","かんそく","sisi yang sakit"],["自立","じりつ","mandiri"],["全介助","ぜんかいじょ","bantuan penuh"],["一部介助","いちぶかいじょ","bantuan sebagian"],["送迎","そうげい","antar-jemput"]
-]
+];
+
+const PENYAKIT=[
+["インフルエンザ","インフルエンザ","influenza"],
+["疥癬","かいせん","skabies / gudiken"],
+["風邪","かぜ","masuk angin"],
+["高血圧症","こうけつあつしょう","hipertensi / darah tinggi"],
+["食中毒","しょくちゅうどく","keracunan makanan"],
+["認知症","にんちしょう","demensia / pikun"],
+["ノロウイルス","ノロウイルス","norovirus"],
+["白内障","はくないしょう","katarak"]
+];
+
+const GEJALA=[
+["痛い","いたい","sakit, nyeri"],
+["嘔吐","おうと","muntah"],
+["片麻痺","かたまひ","hemiplegia / stroke"],
+["かゆい","かゆい","gatal"],
+["苦しい","くるしい","menderita"],
+["下痢","げり","diare"],
+["拘縮","こうしゅく","kontraktur / kram"],
+["骨折","こっせつ","fraktur / patah tulang"],
+["症状","しょうじょう","gejala"],
+["褥瘡","じょくそう","dekubitus / sakit akibat tekanan (pingget)"],
+["咳","せき","batuk"],
+["吐き気","はきけ","mual"],
+["発汗","はっかん","keringat"],
+["発疹","ほっしん","ruam / memar"],
+["発熱","はつねつ","demam"],
+["便秘","べんぴ","konstipasi / sembelit"],
+["めまい","めまい","pusing"]
+];
+
+const BERPINDAH=[
+["移乗","いじょう","beralih"],
+["移動","いどう","berpindah"],
+["起き上がる","おきあがる","bangkit"],
+["ブレーキをかける","ブレーキをかける","mengerem"],
+["臥床","がしょう","berbaring"],
+["車いす","くるまいす","kursi roda"],
+["声かけ","こえかけ","sapaan"],
+["支える","ささえる","mendukung"],
+["杖","つえ","tongkat"],
+["つかまる","つかまる","berpegangan"],
+["手すり","てすり","susuran / pegangan"],
+["ブレーキ","ブレーキ","rem"],
+["歩行器","ほこうき","alat bantu jalan"],
+["誘導","ゆうどう","panduan"],
+["離床","りしょう","beranjak dari tempat tidur"],
+["介護職","かいごしょく","staf perawat lansia"]
+];
+
+const MAKAN=[
+["エプロン","エプロン","celemek"],
+["嚥下","えんげ","deglutisi"],
+["誤嚥","ごえん","aspirasi"],
+["食品","しょくひん","makanan"],
+["水分補給","すいぶんほきゅう","asupan cairan"],
+["咳込む","せきこむ","batuk"],
+["とろみ","とろみ","kekentalan"],
+["飲み込み","のみこみ","menelan"],
+["むせる","むせる","cegukan"],
+["量","りょう","jumlah"],
+["リーダー","リーダー","kepala tim"]
+];
+
+const DAFTAR_MAKANAN=[
+["揚げ物","あげもの","gorengan"],
+["炒め物","いためもの","tumis"],
+["お茶","おちゃ","teh hijau"],
+["カレーライス","カレーライス","nasi kari"],
+["ご飯","ごはん","nasi putih"],
+["献立","こんだて","daftar makanan"],
+["献立表","こんだてひょう","tabel daftar makanan"],
+["主食","しゅしょく","makanan pokok"],
+["汁物","しるもの","sup"],
+["漬物","つけもの","acar"],
+["豆腐","とうふ","tahu"],
+["丼","どんぶり","nasi mangkuk"],
+["煮付け","につけ","rebus berbumbu, semur"],
+["煮物","にもの","rebusan"],
+["副食","ふくしょく","lauk"],
+["麦茶","むぎちゃ","teh gandum"],
+["メニュー","メニュー","menu"],
+["焼き魚","やきざかな","ikan bakar"],
+["ヨーグルト","ヨーグルト","yoghurt"]
+];
+
+const EKSRESI=[
+["足元","あしもと","kaki"],
+["陰部","いんぶ","area genital"],
+["浣腸","かんちょう","enema"],
+["着替える","きがえる","berganti pakaian"],
+["下げる","さげる","menurunkan"],
+["失禁","しっきん","inkontinensia"],
+["羞恥心","しゅうちしん","rasa malu"],
+["使い捨て手袋","つかいすててぶくろ","sarung tangan sekali pakai"],
+["尿","にょう","urine"],
+["尿意","にょうい","keinginan berkemih"],
+["排泄","はいせつ","ekskresi"],
+["便","べん","feses"],
+["便意","べんい","keinginan defekasi"],
+["便座","べんざ","toilet duduk"],
+["ポータブルトイレ","ポータブルトイレ","toilet portabel"],
+["看護職","かんごしょく","perawat"],
+["職員","しょくいん","staf"],
+["パジャマ","パジャマ","piyama"],
+["呼び出しボタン","よびだしボタン","tombol panggil"]
+];
+
+const MERAPIKAN_DIRI=[
+["衣類","いるい","pakaian"],
+["入れ歯","いれば","gigi tiruan"],
+["うがい","うがい","berkumur"],
+["上着","うわぎ","baju atasan"],
+["着替え","きがえ","berganti pakaian"],
+["義歯","ぎし","gigi palsu, gigi buatan"],
+["起床","きしょう","bangun tidur"],
+["櫛","くし","sisir"],
+["更衣","こうい","berganti pakaian"],
+["口腔ケア","こうくうケア","perawatan rongga mulut"],
+["下着","したぎ","pakaian dalam"],
+["スカート","スカート","rok"],
+["歯医者","はいしゃ","dokter gigi"],
+["歯ブラシ","はブラシ","sikat gigi"],
+["歯磨き","はみがき","pasta gigi"],
+["パンツ","パンツ","celana dalam"],
+["ひげ剃り","ひげそり","pisau cukur"],
+["身支度","みじたく","merapikan diri"],
+["洋服","ようふく","pakaian"],
+["診察","しんさつ","pemeriksaan medis"],
+["左側","ひだりがわ","sisi kiri"],
+["右側","みぎがわ","sisi kanan"],
+["診る","みる","memeriksa"],
+["夜中","よなか","tengah malam"]
+];
+
+const MANDI=[
+["温度","おんど","suhu"],
+["汗をかく","あせをかく","berkeringat"],
+["シャンプー","シャンプー","sampo"],
+["消毒","しょうどく","disinfeksi"],
+["消毒液","しょうどくえき","larutan antiseptik"],
+["清潔保持","せいけつほじ","menjaga kebersihan tubuh"],
+["清拭","せいしき","mandi seka"],
+["洗髪","せんぱつ","keramas"],
+["洗面","せんめん","cuci muka"],
+["洗面器","せんめんき","baskom"],
+["脱衣室","だついしつ","ruang ganti pakaian"],
+["入浴","にゅうよく","mandi"],
+["拭く","ふく","menyeka"],
+["浴室","よくしつ","kamar mandi"],
+["浴槽","よくそう","bak mandi"],
+["リンス","リンス","kondisioner"],
+["確認","かくにん","memeriksa, memastikan"]
+];
+
+const RUMAH_TANGGA=[
+["おしぼり","おしぼり","lap tangan basah"],
+["カーテン","カーテン","tirai"],
+["家事","かじ","pekerjaan rumah"],
+["片付ける","かたづける","membereskan"],
+["乾かす","かわかす","mengeringkan"],
+["乾く","かわく","mengering"],
+["換気","かんき","pergantian udara"],
+["ごみ箱","ごみばこ","kotak sampah"],
+["清掃","せいそう","membersihkan"],
+["洗濯","せんたく","mencuci (pakaian)"],
+["洗濯物","せんたくもの","cucian"],
+["掃除","そうじ","membersihkan"],
+["たたむ","たたむ","melipat"],
+["調理","ちょうり","memasak"],
+["布団","ふとん","kasur"],
+["干す","ほす","menjemur"],
+["枕","まくら","bantal"]
+];
+
+cconst DATA={
+"BAB 14":BAB14,
+"病気 PENYAKIT":PENYAKIT,
+"症状 GEJALA":GEJALA,
+"BERPINDAH":BERPINDAH,
+"MAKAN":MAKAN,
+"DAFTAR MAKANAN":DAFTAR_MAKANAN,
+"EKSRESI":EKSRESI,
+"MERAPIKAN DIRI":MERAPIKAN_DIRI,
+"MANDI":MANDI,
+"RUMAH TANGGA":RUMAH_TANGGA
 };
-const DESC={"BAB 14":"kosakata kaigo","PERPINDAHAN":"kosakata perpindahan"};
+const DESC={"BAB 14":"kosakata kaigo","病気 PENYAKIT":"kosakata penyakit","症状 GEJALA":"kosakata gejala","BERPINDAH":"perawatan lansia untuk berpindah","MAKAN":"perawatan lansia untuk makan","DAFTAR MAKANAN":"kosakata daftar makanan","EKSRESI":"perawatan lansia untuk eksresi","MERAPIKAN DIRI":"perawatan lansia untuk merapikan diri","MANDI":"perawatan lansia untuk mandi dan menjaga kebersihan","RUMAH TANGGA":"perawatan lansia untuk pekerjaan rumah tangga"};
 let FULL=[],TITLE="",O=[],D=[],i=0,furiOn=false,lastR=0,isRandom=false,level=0;
 function backHub(){if(level==1){level=0;init()}else location.href='index.html'}
 function showParts(){app.style.display='none';hub.style.display='block';speechSynthesis.cancel();showCat(TITLE)}
