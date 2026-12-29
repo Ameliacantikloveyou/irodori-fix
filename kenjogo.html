@@ -4,7 +4,7 @@
 <div id=hub><button onclick="location.href='index.html'" style="background:transparent;border:1px solid #333;color:#666;border-radius:999px;padding:6px 12px;font-family:monospace;margin-bottom:12px">← HUB</button><h2 id=babTitle></h2><p id=babDesc></p><div id=partList></div></div>
 <div id=app><div id=top><button onclick="showParts()">← PART</button><div id=prog></div><button onclick="location.href='index.html'">HUB</button></div><div id=wrap><div id=card onclick="flip()"><div class="face front"><div id=jpF></div></div><div class="face back"><div id=yomiB></div><div id=trB></div></div></div></div><div class=btns><button class="action b1" onclick="acak()">🎲 Acak</button><button class="action b2" onclick="hafal()">✅ Hafal</button><button class="action b4" onclick="speakNow()">🔊 発音</button><button id=furiBtn class="action bFuri" onclick="toggleFuri()">ふりがな OFF</button></div></div>
 <script>
-const FULL=[
+const kenjogo=[
 ["まいります","まいります","saya pergi / saya datang"],
 ["おります","おります","saya ada"],
 ["いただきます","いただきます","saya makan / minum / menerima"],
@@ -18,7 +18,25 @@ const FULL=[
 ["さしあげます","さしあげます","saya memberi"]
 ];
 
+const sonkeigo=[
+["いらっしゃいます","いらっしゃいます","pergi / datang / ada"],
+["おいでになります","おいでになります","datang"],
+["めしあがります","めしあがります","makan / minum"],
+["おっしゃいます","おっしゃいます","berkata"],
+["ごぞんじです","ごぞんじです","tahu"],
+["ごらんになります","ごらんになります","melihat"],
+["なさいます","なさいます","melakukan"],
+["くださいます","くださいます","memberi ke saya"],
+["おめしになります","おめしになります","memakai baju"],
+["おやすみになります","おやすみになります","tidur"],
+["お亡くなりになります","おなくなりになります","meninggal"]
+];
 
+const DATA:(
+"kenjogo":kenjogo, 
+"sonkeigo":sonkeigo
+};
+  
 let O=[],D=[],i=0,furiOn=false,lastR=0,isRandom=false;
 function showParts(){app.style.display='none';hub.style.display='block';speechSynthesis.cancel()}
 function init(){const t=FULL.length;babTitle.textContent='BAB 14 - '+t+' KATA';babDesc.textContent='Furigana biru + garis biru';let h='<div class=partBtn full onclick="startBab(\'full\')"><b>⭐ FULL '+t+' KATA</b><span>></span></div>';let m=Math.ceil(t/3);h+='<div class=partBtn onclick="startBab(\'p1\')"><b>PART 1 (1-'+m+')</b><span>'+m+' ></span></div>';h+='<div class=partBtn onclick="startBab(\'p2\')"><b>PART 2 ('+(m+1)+'-'+(m*2)+')</b><span>'+m+' ></span></div>';h+='<div class=partBtn onclick="startBab(\'p3\')"><b>PART 3 ('+(m*2+1)+'-'+t+')</b><span>'+(t-m*2)+' ></span></div>';partList.innerHTML=h;updF()}
