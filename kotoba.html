@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1, user-scalable=no"><title>BAB 14 amelia cantik Border</title>
+<style>html,body{overscroll-behavior:none}body{margin:0;background:#000;color:#eee;min-height:100dvh;font-family:ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;padding:12px 12px 40px;overflow:hidden}#hub{width:100%;max-width:440px;text-align:center;margin-top:2vh}#hub h2{color:#60a5fa;font-size:18px}#hub p{color:#666;font-size:10px;margin:8px 0 14px}.partBtn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;border:1.5px solid #333;background:#111;margin-top:10px;cursor:pointer;font-size:12px}.partBtn.full{border-color:#60a5fa;background:rgba(96,165,250,0.15);color:#60a5fa;font-weight:700}#app{width:100%;max-width:420px;display:none;flex-direction:column;align-items:center}#top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;margin-top:4px}#top button{background:transparent;border:1px solid #2a2a2a;color:#666;border-radius:999px;padding:8px 14px;font-family:monospace;font-size:12px}#prog{color:#777;font-size:13px}#wrap{width:100%;aspect-ratio:3/4.6;perspective:1000px;touch-action:none;position:relative}#card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:.35s}#card.flipped{transform:rotateY(180deg)}.face{position:absolute;width:100%;height:100%;backface-visibility:hidden;background:#0a0a0a;border:1px solid #222;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;box-sizing:border-box;flex-direction:column}.back{transform:rotateY(180deg)}#jpF{font-weight:700;color:#fff;line-height:1.05}ruby rt{color:#60a5fa;font-weight:700;font-size:0.38em;padding-bottom:8px;letter-spacing:0.8px}#yomiB{color:#60a5fa;font-weight:700}#trB{color:#888;margin-top:8px;font-size:12px}.btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}button.action{padding:14px;border-radius:14px;background:#000;font-size:13px;border:1.5px solid;font-family:monospace}.b1{border-color:#fff;color:#fff}.b2{border-color:#22c55e;color:#22c55e}.b3{display:none!important}.b4{border-color:#ffeb00;color:#ffeb00}.bFuri{border-color:#60a5fa;color:#60a5fa;background:transparent}.bFuri.on{border-color:#60a5fa;color:#fff;background:#60a5fa;font-weight:700;box-shadow:0 0 14px rgba(96,165,250,0.6)}</style></head><body>
+<div id=hub><button onclick="location.href='index.html'" style="background:transparent;border:1px solid #333;color:#666;border-radius:999px;padding:6px 12px;font-family:monospace;margin-bottom:12px">← HUB</button><h2 id=babTitle></h2><p id=babDesc></p><div id=partList></div></div>
+<div id=app><div id=top><button onclick="showParts()">← PART</button><div id=prog></div><button onclick="location.href='index.html'">HUB</button></div><div id=wrap><div id=card onclick="flip()"><div class="face front"><div id=jpF></div></div><div class="face back"><div id=yomiB></div><div id=trB></div></div></div></div><div class=btns><button class="action b1" onclick="acak()">🎲 Acak</button><button class="action b2" onclick="hafal()">✅ Hafal</button><button class="action b4" onclick="speakNow()">🔊 発音</button><button id=furiBtn class="action bFuri" onclick="toggleFuri()">ふりがな OFF</button></div></div>
+<script>
+const BAGAN_SELURUH_TUBUH=[
+["髪の毛","かみのけ","rambut"],
+["首","くび","leher"],
+["わきの下","わきのした","ketiak"],
+["腕","うで","lengan"],
+["肘","ひじ","siku"],
+["へそ","へそ","pusar"],
+["腰","こし","pinggang"],
+["背中","せなか","punggung"],
+["頭","あたま","kepala"],
+["肩","かた","bahu"],
+["胸","むね","dada"],
+["腹","はら","perut"],
+["上半身","じょうはんしん","tubuh bagian atas"],
+["下半身","かはんしん","tubuh bagian bawah"],
+["尻","しり","pantat"]
+];
+
+const BAGIAN_KEPALA=[
+["ひたい","ひたい","dahi"],
+["まゆ毛","まゆげ","alis"],
+["まつ毛","まつげ","bulu mata"],
+["鼻","はな","hidung"],
+["口","くち","mulut"],
+["歯","は","gigi"],
+["あご","あご","dagu"],
+["顔","かお","wajah"],
+["目","め","mata"],
+["耳","みみ","telinga"],
+["ほほ","ほほ","pipi"],
+["唇","くちびる","bibir"],
+["喉","のど","tenggorokan"]
+];
+
+const BAGIAN_TANGAN=[
+["手","て","tangan"],
+["指","ゆび","jari"],
+["爪","つめ","kuku"],
+["手の甲","てのこう","punggung tangan"],
+["手首","てくび","pergelangan tangan"],
+["手のひら","てのひら","telapak tangan"],
+["親指","おやゆび","jempol"],
+["人差し指","ひとさしゆび","jari telunjuk"],
+["中指","なかゆび","jari tengah"],
+["薬指","くすりゆび","jari manis"],
+["小指","こゆび","jari kelingking"]
+];
+
+const BAGIAN_KAKI=[
+["ふともも","ふともも","paha"],
+["ふくらはぎ","ふくらはぎ","betis"],
+["足首","あしくび","pergelangan kaki"],
+["足のつけね","あしのつけね","selangkangan"],
+["膝","ひざ","lutut"],
+["足の裏","あしのうら","telapak kaki"],
+["つま先","つまさき","ujung jari"],
+["かかと","かかと","tumit"]
+];
+
+const DALAM_TUBUH=[
+["筋肉","きんにく","otot"],
+["骨","ほね","tulang"],
+["関節","かんせつ","sendi"],
+["心臓","しんぞう","jantung"],
+["血液","けつえき","darah"],
+["血管","けっかん","pembuluh darah"],
+["胃","い","lambung"]
+];
+
+const DI_SEKITAR_TEMPAT_TIDUR=[
+["ベッド","ベッド","tempat tidur"],
+["枕","まくら","bantal"],
+["オーバーベッドテーブル","オーバーベッドテーブル","meja makan pasien"],
+["毛布","もうふ","selimut"],
+["シーツ","シーツ","seprai"],
+["床頭台","しょうとうだい","meja samping"],
+["サイドレール（ベッド柵）","サイドレール（ベッドさく）","pagar (pagar tempat tidur)"],
+["布団","ふとん","kasur"],
+["マットレス","マットレス","matras"],
+["介護バー","かいごバー","pengaman tempat tidur"],
+["リモコン","リモコン","remote control"],
+["キャスター","キャスター","roda"],
+["ストッパー","ストッパー","pengganjal"]
+];
+
+const PERALATAN_BERPINDAH=[
+["車いす","くるまいす","kursi roda"],
+["杖","つえ","tongkat"],
+["歩行器","ほこうき","alat bantu jalan"],
+["ストレッチャー","ストレッチャー","brankar"],
+["移動用リフト","いどうようリフト","alat pemindah"],
+["スライディングボード","スライディングボード","papan penggeser"],
+["スライディングシート","スライディングシート","kain penggeser"]
+];
+
+const RUANG_MAKAN_DAN_MAKANAN_1=[
+["テーブル","テーブル","meja"],
+["いす","いす","kursi"],
+["茶碗","ちゃわん","mangkuk nasi"],
+["すいのみ","すいのみ","cangkir bermoncong"],
+["お椀","おわん","mangkuk"],
+["カップ","カップ","cangkir"],
+["コップ","コップ","gelas"],
+["ゆのみ","ゆのみ","cangkir (cawan)"],
+["皿","さら","piring"],
+["箸・箸置き","はし・はしおき","sumpit dan tatakan sumpit"],
+["スプーン","スプーン","sendok"],
+["フォーク","フォーク","garpu"]
+];
+
+const RUANG_MAKAN_DAN_MAKANAN_2=[
+["炊飯器","すいはんき","rice cooker"],
+["しゃもじ","しゃもじ","centong nasi"],
+["やかん","やかん","ketel"],
+["鍋","なべ","panci"],
+["調味料","ちょうみりょう","bumbu"],
+["エプロン","エプロン","celemek"],
+["食札","しょくさつ","label makanan"],
+["果物","くだもの","buah"],
+["主食","しゅしょく","makanan pokok"],
+["主菜","しゅさい","hidangan utama"],
+["おしぼりタオル","おしぼりタオル","lap tangan"],
+["ふきん","ふきん","serbet"],
+["副菜（副食）","ふくさい（ふくしょく）","lauk"],
+["汁物","しるもの","sup"],
+["配膳車","はいぜんしゃ","kereta makanan"],
+["ミキサー","ミキサー","mixer"]
+];
+
+const EKSKRESI=[
+["トイレ","トイレ","toilet"],
+["トイレットペーパー","トイレットペーパー","tisu toilet"],
+["手すり","てすり","susuran"],
+["便器","べんき","toilet duduk"],
+["便座","べんざ","dudukan toilet"],
+["おむつ交換車","おむつこうかんしゃ","meja dorong pengganti popok"],
+["汚物入れ","おぶついれ","wadah kotoran"],
+["シャワーボトル","シャワーボトル","botol mandi"],
+["紙おむつ","かみおむつ","popok sekali pakai"],
+["パッド","パッド","pembalut"],
+["尿器","にょうき","pispot"],
+["ポータブルトイレ","ポータブルトイレ","toilet portabel"],
+["ナースコール","ナースコール","alat pemanggil perawat (nurse call)"]
+];
+
+const PAKAIAN_1=[
+["上着","うわぎ","pakaian luar"],
+["シャツ","シャツ","kemeja"],
+["セーター","セーター","sweter"],
+["パジャマ","パジャマ","piyama"],
+["肌着（丸首シャツ）","はだぎ（まるくびシャツ）","kaus dalam (kaus leher bulat)"],
+["浴衣","ゆかた","yukata"],
+["パンツ","パンツ","celana dalam"]
+];
+
+const PAKAIAN_2=[
+["靴","くつ","sepatu"],
+["靴下","くつした","kaus kaki"],
+["ズボン","ズボン","celana panjang"],
+["スカート","スカート","rok"],
+["上ばき","うわばき","sepatu dalam ruang"],
+["スリッパ","スリッパ","sandal rumah"],
+["帽子","ぼうし","topi"]
+];
+
+const PAKAIAN_3=[
+["マフラー","マフラー","syal"],
+["手袋","てぶくろ","sarung tangan"],
+["ベルト","ベルト","ikat pinggang"]
+];
+
+const TERKAIT_PAKAIAN=[
+["ゴム","ゴム","karet"],
+["ひも","ひも","tali"],
+["えり","えり","kerah"],
+["そで","そで","lengan"],
+["そで口","そでぐち","manset"],
+["ボタン","ボタン","kancing"],
+["ファスナー","ファスナー","ritsleting"]
+];
+
+const TERKAIT_MANDI=[
+["脱衣室","だついしつ","ruang ganti"],
+["バスタオル","バスタオル","handuk mandi"],
+["ドライヤー","ドライヤー","pengering rambut"],
+["シャンプー","シャンプー","sampo"],
+["リンス","リンス","kondisioner"],
+["鏡","かがみ","cermin"],
+["シャワー","シャワー","mandi shower"],
+["シャワーハット","シャワーハット","topi keramas"],
+["タオル","タオル","handuk"],
+["バスマット","バスマット","keset kamar mandi"],
+["洗面器","せんめんき","baskom"],
+["シャワーチェア","シャワーチェア","kursi mandi"],
+["せっけん（石鹸）","せっけん","sabun"],
+["浴そう（浴槽）","よくそう","bak mandi"],
+["浴室","よくしつ","kamar mandi"],
+["床","ゆか","lantai"],
+["バスボード","バスボード","papan mandi"],
+["浴そう内いす","よくそうないいす","kursi bak mandi"]
+];
+
+const TERKAIT_PENAMPILAN=[
+["歯ブラシ","はブラシ","sikat gigi"],
+["歯磨き粉","はみがきこ","pasta gigi"],
+["シェーバー","シェーバー","alat cukur"],
+["化粧水","けしょうすい","toner"],
+["耳かき","みみかき","membersihkan telinga"],
+["爪切り","つめきり","gunting kuku"],
+["クリーム","クリーム","krim"],
+["ブラシ","ブラシ","sikat"],
+["くし","くし","sisir"],
+["入れ歯（義歯）","いれば（ぎし）","gigi palsu (gigi buatan)"]
+];
+
+const KOMUNIKASI=[
+["自己紹介","じこしょうかい","pengenalan diri"],
+["起床","きしょう","bangun"],
+["就寝","しゅうしん","tidur"],
+["訪問","ほうもん","kunjungan"],
+["面会","めんかい","kunjungan"]
+];
+
+const RUANG_HIDUP=[
+["戸","と","pintu"],
+["窓","まど","jendela"],
+["網戸","あみど","pintu kasa"],
+["電気","でんき","listrik"],
+["カーテン","カーテン","tirai"],
+["テレビ","テレビ","televisi"],
+["携帯電話","けいたいでんわ","telepon seluler"],
+["タンス","タンス","lemari laci"],
+["居室","きょしつ","kamar"]
+];
+
+const PEMELIHARAAN_LINGKUNGAN_HIDUP=[
+["ごみ箱","ごみばこ","tempat sampah"],
+["洗濯機","せんたくき","mesin cuci"],
+["乾燥機","かんそうき","mesin pengering"],
+["ティッシュペーパー","ティッシュペーパー","tisu"],
+["洗剤","せんざい","deterjen"],
+["水道","すいどう","air keran"],
+["ぞうきん","ぞうきん","lap"],
+["バケツ","バケツ","ember"],
+["湯たんぽ","ゆたんぽ","botol penghangat"],
+["新聞","しんぶん","surat kabar"],
+["写真","しゃしん","foto"],
+["ペーパータオル","ペーパータオル","handuk tangan"]
+];
+
+const KELUARGA_DAN_LAIN_LAIN=[
+["父","ちち","ayah"],
+["母","はは","ibu"],
+["夫","おっと","suami"],
+["妻","つま","istri"],
+["息子","むすこ","anak laki-laki"],
+["娘","むすめ","anak perempuan"],
+["孫","まご","cucu"],
+["兄","あに","kakak laki-laki"],
+["弟","おとうと","adik laki-laki"],
+["姉","あね","kakak perempuan"],
+["妹","いもうと","adik perempuan"]
+];
+
+const PIHAK_YANG_TERKAIT_DENGAN_PEKERJAAN=[
+["医師","いし","dokter"],
+["看護師","かんごし","perawat"],
+["介護福祉士","かいごふくしし","perawat lansia bersertifikat"],
+["介護職員","かいごしょくいん","staf perawat lansia"],
+["理学療法士（PT）","りがくりょうほうし","terapis fisik (PT)"],
+["作業療法士（OT）","さぎょうりょうほうし","terapis kerja (OT)"],
+["言語聴覚士（ST）","げんごちょうかくし","terapis wicara (ST)"],
+["ケアマネジャー（介護支援専門員）","ケアマネジャー（かいごしえんせんもんいん）","care manager (spesialis dukungan perawatan)"],
+["栄養士","えいようし","ahli gizi"],
+["相談員","そうだんいん","konselor"],
+["利用者","りようしゃ","pengguna"],
+["患者","かんじゃ","pasien"],
+["調理師","ちょうりし","ahli masak"]
+];
+
+const DALAM_TUBUH_2=[
+["脳","のう","otak"],
+["口腔","こうくう","rongga mulut"],
+["舌","した","lidah"],
+["気管","きかん","trakea"],
+["食道","しょくどう","kerongkongan"],
+["気管支","きかんし","bronkus"],
+["肺","はい","paru-paru"],
+["肝臓","かんぞう","hati"],
+["腎臓","じんぞう","ginjal"],
+["小腸","しょうちょう","usus kecil"],
+["大腸","だいちょう","usus besar"],
+["膀胱","ぼうこう","kandung kemih"],
+["直腸","ちょくちょう","rektum"],
+["肛門","こうもん","anus"]
+];
+
+const MEMERIKSA_KONDISI_TUBUH_1=[
+["吐き気","はきけ","mual"],
+["痰","たん","dahak"],
+["熱","ねつ","demam"],
+["咳","せき","batuk"],
+["痛み","いたみ","sakit"],
+["かゆみ","かゆみ","gatal"],
+["体温","たいおん","suhu tubuh"],
+["脈拍","みゃくはく","denyut nadi"],
+["呼吸","こきゅう","pernapasan"],
+["測定","そくてい","pengukuran"],
+["体調","たいちょう","kondisi tubuh"],
+["表情","ひょうじょう","ekspresi"],
+["意識","いしき","kesadaran"],
+["血圧","けつあつ","tekanan darah"]
+];
+
+const MEMERIKSA_KONDISI_TUBUH_2=[
+["下痢","げり","diare"],
+["便秘","べんぴ","sembelit"],
+["失禁","しっきん","inkontinensia"],
+["やけど","やけど","luka bakar"],
+["骨折","こっせつ","fraktur"],
+["転倒","てんとう","jatuh terguling (terjerembap)"],
+["転落","てんらく","terjatuh"],
+["褥瘡（床ずれ）","じょくそう（とこずれ）","dekubitus (luka baring)"],
+["誤嚥","ごえん","aspirasi"],
+["頻尿","ひんにょう","sering buang air"],
+["脱水","だっすい","dehidrasi"],
+["貧血","ひんけつ","anemia"],
+["おう吐","おうと","muntah"]
+];
+
+const PENGUBAHAN_POSISI_TUBUH=[
+["あおむけ（仰臥位）","あおむけ（ぎょうがい）","telentang (posisi supinasi)"],
+["うつぶせ（腹臥位）","うつぶせ（ふくがい）","tengkurap (posisi pronasi)"],
+["横向き（側臥位）","よこむき（そくがい）","menyamping (posisi lateral)"],
+["座位","ざい","duduk"],
+["端座位","たんざい","duduk tegak"],
+["半座位","はんざい","setengah duduk"],
+["体位","たいい","postur"],
+["重心","じゅうしん","titik pusat"],
+["立位","りつい","berdiri"],
+["患側","かんそく","sisi sakit"],
+["健側","けんそく","sisi sehat"],
+["麻痺","まひ","lumpuh"], 
+["移乗","いじょう","berpindah"],
+["姿勢","しせい","postur"]
+];
+
+
+const TERKAIT_MAKAN=[
+["ごはん","ごはん","nasi"],
+["パン","パン","roti"],
+["うどん","うどん","udon"],
+["そば","そば","soba"],
+["煮魚","にざかな","semur ikan"],
+["焼き魚","やきざかな","ikan bakar"],
+["煮物","にもの","hidangan rebusan"],
+["おひたし","おひたし","sayur rebusan bumbu shoyu"],
+["刻み食","きざみしょく","makanan cincang"],
+["ミキサー食","ミキサーしょく","makanan mixer"],
+["とろみ食","とろみしょく","makanan kental"],
+["ソフト食","ソフトしょく","makanan lunak"],
+["介護用スプーン","かいごようスプーン","sendok keperawatan"],
+["介護用フォーク","かいごようフォーク","garpu keperawatan"],
+["介護用食器","かいごようしょっき","peralatan makan keperawatan"]
+];
+
+const TERKAIT_EKSKRESI=[
+["差込便器","さしこみべんき","toilet insert"],
+["滑り止めマット","すべりどめマット","keset antiselip"],
+["換気","かんき","pergantian udara"]
+];
+
+const TERKAIT_BERGANTI_PAKAIAN=[
+["長そで","ながそで","lengan panjang"],
+["半そで","はんそで","lengan pendek"],
+["カーディガン","カーディガン","kardigan"],
+["ジャケット","ジャケット","jaket"],
+["着心地","きごこち","kenyamanan"]
+];
+
+const TERKAIT_MANDI_2=[
+["手浴","しゅよく","membasuh tangan"],
+["足浴","そくよく","membasuh kaki"],
+["清拭","せいしき","mandi seka"]
+];
+
+const LAPORAN_INFORMASI_KONSULTASI=[
+["報告","ほうこく","melaporkan"],
+["連絡","れんらく","berkomunikasi"],
+["相談","そうだん","berdiskusi"],
+["確認","かくにん","mengecek"],
+["指導","しどう","membimbing"],
+["助言","じょげん","memberi saran"],
+["申し送り","もうしおくり","serah terima"],
+["記録","きろく","mencatat"],
+["同意","どうい","setuju"],
+["説明","せつめい","penjelasan"]
+];
+
+const REKREASI=[
+["カラオケ","カラオケ","karaoke"],
+["トランプ","トランプ","kartu remi"],
+["百人一首","ひゃくにんいっしゅ","permainan kartu 100 puisi"],
+["麻雀","まーじゃん","mahyong"],
+["習字","しゅうじ","kaligrafi"]
+];
+
+const RUANG_STAF=[
+["記録ファイル","きろくファイル","rekam medis"],
+["棚","たな","rak"],
+["鍵","かぎ","kunci"],
+["名札（ネームプレート）","なふだ（ネームプレート）","papan nama"],
+["AED","AED","AED"]
+];
+
+const SHIFT=[
+["シフト","シフト","shift"],
+["日勤","にっきん","shift siang"],
+["夜勤","やきん","shift malam"],
+["遅番","おそばん","shift lambat"]
+const SHIFT=[
+["シフト","シフト","shift"],
+["日勤","にっきん","shift siang"],
+["夜勤","やきん","shift malam"],
+["遅番","おそばん","shift lambat"],
+["早番","はやばん","shift cepat"],
+["有給休暇","ゆうきゅうきゅうか","cuti berbayar"],
+["公休","こうきゅう","libur resmi"],
+["遅刻","ちこく","terlambat"],
+["早退","そうたい","pulang lebih awal"], 
+["欠勤","けっきん","absen"],
+["病欠","びょうけつ","cuti sakit"],
+["申請書","しんせいしょ","formulir permohonan"], 
+];
+
+const PENYAKIT_PENYAKIT_UTAMA=[
+["脳血管疾患","のうけっかんしっかん","penyakit serebrovaskular"],
+["心疾患","しんしっかん","penyakit jantung"],
+["認知症","にんちしょう","demensia"],
+["病原体","びょうげんたい","patogen"],
+["感染症","かんせんしょう","infeksi"]
+];
+
+const JENIS_GANGGUAN=[
+["視覚障害","しかくしょうがい","gangguan visual"],
+["聴覚障害","ちょうかくしょうがい","gangguan pendengaran"],
+["内部障害","ないぶしょうがい","gangguan internal"],
+["肢体不自由","したいふじゆう","cacat fisik"],
+["知的障害","ちてきしょうがい","gangguan intelektual (tunagrahita)"],
+["精神障害","せいしんしょうがい","gangguan jiwa"]
+];
+
+
+const DATA={
+"BAGAN SELURUH TUBUH":BAGAN_SELURUH_TUBUH,
+"BAGIAN KEPALA":BAGIAN_KEPALA,
+"BAGIAN TANGAN":BAGIAN_TANGAN,
+"BAGIAN KAKI":BAGIAN_KAKI,
+"DALAM TUBUH":DALAM_TUBUH,
+"DI SEKITAR TEMPAT TIDUR":DI_SEKITAR_TEMPAT_TIDUR,
+"PERALATAN BERPINDAH":PERALATAN_BERPINDAH,
+"RUANG MAKAN DAN MAKANAN 1":RUANG_MAKAN_DAN_MAKANAN_1,
+"RUANG MAKAN DAN MAKANAN 2":RUANG_MAKAN_DAN_MAKANAN_2,
+"EKSKRESI":EKSKRESI,
+"PAKAIAN 1":PAKAIAN_1,
+"PAKAIAN 2":PAKAIAN_2,
+"PAKAIAN 3":PAKAIAN_3,
+"TERKAIT PAKAIAN":TERKAIT_PAKAIAN,
+"TERKAIT MANDI":TERKAIT_MANDI,
+"TERKAIT PENAMPILAN":TERKAIT_PENAMPILAN,
+"KOMUNIKASI":KOMUNIKASI,
+"RUANG HIDUP":RUANG_HIDUP,
+"PEMELIHARAAN LINGKUNGAN HIDUP":PEMELIHARAAN_LINGKUNGAN_HIDUP,
+"KELUARGA DAN LAIN-LAIN":KELUARGA_DAN_LAIN_LAIN,
+"PIHAK YANG TERKAIT DENGAN PEKERJAAN":PIHAK_YANG_TERKAIT_DENGAN_PEKERJAAN,
+"DALAM TUBUH 2":DALAM_TUBUH_2,
+"MEMERIKSA KONDISI TUBUH 1":MEMERIKSA_KONDISI_TUBUH_1,
+"MEMERIKSA KONDISI TUBUH 2":MEMERIKSA_KONDISI_TUBUH_2,
+"PENGUBAHAN POSISI TUBUH":PENGUBAHAN_POSISI_TUBUH,
+"TERKAIT MAKAN":TERKAIT_MAKAN,
+"TERKAIT EKSKRESI":TERKAIT_EKSKRESI,
+"TERKAIT BERGANTI PAKAIAN":TERKAIT_BERGANTI_PAKAIAN,
+"TERKAIT MANDI 2":TERKAIT_MANDI_2,
+"LAPORAN INFORMASI KONSULTASI":LAPORAN_INFORMASI_KONSULTASI,
+"REKREASI":REKREASI,
+"RUANG STAF":RUANG_STAF,
+"SHIFT":SHIFT,
+"PENYAKIT-PENYAKIT UTAMA":PENYAKIT_PENYAKIT_UTAMA,
+"JENIS GANGGUAN":JENIS_GANGGUAN
+};
+
+
+
+let O=[],D=[],i=0,furiOn=false,lastR=0,isRandom=false;
+function showParts(){app.style.display='none';hub.style.display='block';speechSynthesis.cancel()}
+function init(){const t=FULL.length;babTitle.textContent='BAB 14 - '+t+' KATA';babDesc.textContent='Furigana biru + garis biru';let h='<div class=partBtn full onclick="startBab(\'full\')"><b>⭐ FULL '+t+' KATA</b><span>></span></div>';let m=Math.ceil(t/3);h+='<div class=partBtn onclick="startBab(\'p1\')"><b>PART 1 (1-'+m+')</b><span>'+m+' ></span></div>';h+='<div class=partBtn onclick="startBab(\'p2\')"><b>PART 2 ('+(m+1)+'-'+(m*2)+')</b><span>'+m+' ></span></div>';h+='<div class=partBtn onclick="startBab(\'p3\')"><b>PART 3 ('+(m*2+1)+'-'+t+')</b><span>'+(t-m*2)+' ></span></div>';partList.innerHTML=h;updF()}
+function updF(){let b=document.getElementById('furiBtn');b.textContent=furiOn?'ふりがな ON':'ふりがな OFF';b.className=furiOn?'action bFuri on':'action bFuri'}
+window.toggleFuri=function(){furiOn=!furiOn;updF();render()}
+function sz(t){return t.length<=2?86:t.length<=3?64:t.length<=5?48:t.length<=8?32:22}
+function speakNow(){if(!D.length)return;let txt=isRandom?D[lastR][1]:D[i][1];speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=0.9;speechSynthesis.speak(u)}
+function render(){let k,y,tr;if(isRandom){prog.textContent='1 / '+D.length+' • BAB 14';k=D[lastR][0];y=D[lastR][1];tr=D[lastR][2]}else{prog.textContent=(i+1)+' / '+D.length+' • BAB 14';k=D[i][0];y=D[i][1];tr=D[i][2];lastR=i}jpF.style.fontSize=sz(k)+'px';if(furiOn && /[\u4e00-\u9faf]/.test(k) && y!==k){jpF.innerHTML='<ruby>'+k+'<rt style="color:#60a5fa;font-size:14px">'+y+'</rt></ruby>'}else{jpF.textContent=k}yomiB.textContent=y;trB.textContent=tr;card.classList.remove('flipped')}
+window.flip=function(){card.classList.toggle('flipped')};window.startBab=function(m){if(m=='full')O=[...FULL];else if(m=='p1')O=FULL.slice(0,Math.ceil(FULL.length/3));else if(m=='p2')O=FULL.slice(Math.ceil(FULL.length/3),Math.ceil(FULL.length/3)*2);else O=FULL.slice(Math.ceil(FULL.length/3)*2);D=[...O];i=0;lastR=0;isRandom=false;hub.style.display='none';app.style.display='flex';render()}
+window.acak=()=>{let r=Math.floor(Math.random()*D.length);if(r===lastR) r=(r+1)%D.length;lastR=r;isRandom=true;render()};
+window.hafal=()=>{speechSynthesis.cancel();if(isRandom){D.splice(lastR,1);if(lastR>=D.length)lastR=0;i=lastR}else{D.splice(i,1);if(i>=D.length)i=0;lastR=i}if(!D.length){jpF.innerHTML="🎉<br>Wilujeung wayah kieu!";yomiB.textContent="";trB.textContent="Hafal semua!";prog.textContent="0 / 0";return}isRandom=false;render()};
+let sy=0,cy=0,drag=false;const wrap=document.getElementById('wrap');wrap.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;drag=false},{passive:false});wrap.addEventListener('touchmove',e=>{if(!sy)return;cy=e.touches[0].clientY-sy;if(Math.abs(cy)>10){drag=true;e.preventDefault()}},{passive:false});wrap.addEventListener('touchend',()=>{if(!drag){sy=0;return}if(cy<-40){isRandom=false;i=(i+1)%D.length;lastR=i;render()}else if(cy>40){isRandom=false;i=(i-1+D.length)%D.length;lastR=i;render()}sy=0;cy=0;setTimeout(()=>drag=false,80)});
+speechSynthesis.getVoices();init();
+</script></body></html>
